@@ -8,11 +8,14 @@
   </head>
   <body>
     <div id="flex-container">
-      <div id="firework-container"></div> <!-- Container for the fireworks -->
+      <!-- Container dos fogos (decorativo) -->
+      <div id="firework-container" aria-hidden="true"></div>
+
       <div id="flex-msg">
         <p class="flex-item" id="DaysMissing"></p>
-        <button class="flex-item" id="Time" type="button" aria-pressed="false" aria-label="Toggle analog clock" title="Toggle analog clock"></button>
-        <div id="analog-clock" class="analog-clock hidden">
+        <button class="flex-item" id="Time" type="button" aria-pressed="true" aria-label="Toggle analog clock" title="Toggle analog clock"></button>
+
+        <div id="analog-clock" class="analog-clock hidden" role="button" tabindex="0" aria-pressed="false" aria-label="Toggle digital clock">
           <div class="clock-face">
             <div class="clock-number" style="--rotation: 0deg;"><span>12</span></div>
             <div class="clock-number" style="--rotation: 30deg;"><span>1</span></div>
@@ -32,8 +35,26 @@
             <div class="center-dot"></div>
           </div>
         </div>
+
+        <!-- Modo 3: Corrida dos Anos -->
+        <div id="runner-view" class="runner-view hidden" role="img" aria-label="Corrida dos anos até o próximo Ano Novo">
+          <div id="runner-stage" class="runner-stage">
+            <div class="runner-track">
+              <div class="runner-track-fill"></div>
+            </div>
+            <div id="runner-current-group" class="runner-group current-year"></div>
+            <div id="runner-next-group" class="runner-group next-year">
+              <div id="runner-sign" class="runner-sign" aria-hidden="true">
+                <span id="runner-sign-time" class="runner-sign-time"></span>
+              </div>
+              <div id="runner-next-digits" class="runner-next-digits"></div>
+            </div>
+          </div>
+        </div>
+
         <p class="flex-item" id="Year"></p>
         <p class="flex-item" id="YearNew"></p>
+        <span id="clock-view-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></span>
       </div>
     </div>
     <script src="./Scripts/Script.js"></script>
