@@ -14,119 +14,8 @@ html, body {
   padding: 0;
 }
 
-// ============================================================
-// Fogos de artifício (coloridos, animados)
-// ============================================================
-
-@keyframes firework-rising {
-  0% {
-    transform: translate(-50%, calc(-50% + var(--start-offset, 60vh))) scaleY(0.6) scaleX(0.8);
-    opacity: 0;
-  }
-  15% {
-    opacity: 1;
-  }
-  100% {
-    transform: translate(-50%, -50%) scaleY(1) scaleX(1);
-    opacity: 1;
-  }
-}
-
-@keyframes firework-burst {
-  0% {
-    transform: translate(-50%, -50%) scale(0.05);
-    opacity: 0;
-  }
-  10% {
-    opacity: 0.9;
-  }
-  55% {
-    transform: translate(-50%, -50%) scale(0.7);
-    opacity: 1;
-  }
-  100% {
-    transform: translate(-50%, -50%) scale(1.1);
-    opacity: 0;
-  }
-}
-
-.firework-rocket {
-  position: absolute;
-  width: 0.6vmin;
-  height: 3.2vmin;
-  background: linear-gradient(to bottom, var(--c1, #fff) 0%, #ffcc00 40%, transparent 100%);
-  border-radius: 999px;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  opacity: 0;
-  animation: firework-rising 0.45s ease-out forwards;
-  animation-delay: var(--delay, 0ms);
-  filter: drop-shadow(0 0 0.6vmin var(--c1, #fff));
-  will-change: transform, opacity;
-}
-
-.firework {
-  position: absolute;
-  width: calc(42vmin * var(--size, 1));
-  height: calc(42vmin * var(--size, 1));
-  pointer-events: none;
-  border-radius: 50%;
-  transform: translate(-50%, -50%) scale(0.05);
-  animation: firework-burst 2s ease-out forwards;
-  animation-delay: var(--delay, 0ms);
-  opacity: 0;
-  mix-blend-mode: screen;
-  will-change: transform, opacity;
-  background:
-    radial-gradient(circle, var(--c1, #ffff00) 0.22vmin, #0000 0) 50% 0%,
-    radial-gradient(circle, var(--c2, #ff9900) 0.26vmin, #0000 0) 0% 50%,
-    radial-gradient(circle, var(--c3, #ff3300) 0.3vmin, #0000 0) 50% 100%,
-    radial-gradient(circle, var(--c4, #ffffff) 0.2vmin, #0000 0) 100% 50%,
-    radial-gradient(circle, var(--c1, #ffff00) 0.24vmin, #0000 0) 15% 15%,
-    radial-gradient(circle, var(--c2, #ff9900) 0.28vmin, #0000 0) 85% 15%,
-    radial-gradient(circle, var(--c3, #ff3300) 0.22vmin, #0000 0) 85% 85%,
-    radial-gradient(circle, var(--c4, #ffffff) 0.3vmin, #0000 0) 15% 85%,
-    radial-gradient(circle, var(--c1, #ffff00) 0.2vmin, #0000 0) 30% 8%,
-    radial-gradient(circle, var(--c2, #ff9900) 0.24vmin, #0000 0) 70% 8%,
-    radial-gradient(circle, var(--c3, #ff3300) 0.26vmin, #0000 0) 8% 32%,
-    radial-gradient(circle, var(--c4, #ffffff) 0.22vmin, #0000 0) 92% 32%;
-  background-size: 0.5vmin 0.5vmin;
-  background-repeat: no-repeat;
-}
-
-.firework::before,
-.firework::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background-size: 0.5vmin 0.5vmin;
-  background-repeat: no-repeat;
-  pointer-events: none;
-}
-
-.firework::before {
-  transform: rotate(22deg) scale(0.85);
-  opacity: 0.85;
-  background:
-    radial-gradient(circle, var(--c2, #ff9900) 0.2vmin, #0000 0) 25% 10%,
-    radial-gradient(circle, var(--c3, #ff3300) 0.24vmin, #0000 0) 75% 10%,
-    radial-gradient(circle, var(--c1, #ffff00) 0.22vmin, #0000 0) 10% 30%,
-    radial-gradient(circle, var(--c4, #ffffff) 0.26vmin, #0000 0) 90% 30%,
-    radial-gradient(circle, var(--c2, #ff9900) 0.2vmin, #0000 0) 10% 70%,
-    radial-gradient(circle, var(--c3, #ff3300) 0.24vmin, #0000 0) 90% 70%;
-}
-
-.firework::after {
-  transform: rotate(-37deg) scale(0.7);
-  opacity: 0.65;
-  background:
-    radial-gradient(circle, var(--c1, #ffff00) 0.22vmin, #0000 0) 25% 90%,
-    radial-gradient(circle, var(--c4, #ffffff) 0.26vmin, #0000 0) 75% 90%,
-    radial-gradient(circle, var(--c2, #ff9900) 0.28vmin, #0000 0) 50% 5%,
-    radial-gradient(circle, var(--c3, #ff3300) 0.22vmin, #0000 0) 95% 50%,
-    radial-gradient(circle, var(--c1, #ffff00) 0.26vmin, #0000 0) 50% 95%,
-    radial-gradient(circle, var(--c4, #ffffff) 0.2vmin, #0000 0) 5% 50%;
+.hidden {
+  display: none !important;
 }
 
 // ============================================================
@@ -145,24 +34,8 @@ html, body {
   box-sizing: border-box;
   overflow: hidden;
   transition: background-color 0.35s ease;
-
-  &.mode-runner {
-    background-color: #111;
-
-    .flex-item {
-      color: #ffd600;
-      font-size: 54px;
-      margin: 4px 0;
-    }
-
-    #YearNew {
-      color: #ffd600;
-    }
-  }
 }
 
-// Sem z-index aqui para permitir mix-blend-mode: screen dos fogos
-// sobre o fundo do #flex-container em todos os modos.
 #firework-container {
   position: absolute;
   top: 0;
@@ -190,6 +63,10 @@ html, body {
   font-family: 'NewYear', Arial, sans-serif;
 }
 
+// ============================================================
+// MODO 1: Digital (#Time)
+// ============================================================
+
 #Time {
   background-color: #262626;
   padding: 5px;
@@ -202,7 +79,6 @@ html, body {
 
   &:hover { transform: scale(1.05); }
   &:active { transform: scale(0.98); }
-  &.hidden { display: none; }
 
   &:focus, &:focus-visible {
     outline: 3px solid #ffcc00;
@@ -211,393 +87,147 @@ html, body {
   }
 }
 
-.analog-clock {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin: 20px 0;
-  cursor: pointer;
-  transition: transform 0.2s ease;
+// ============================================================
+// Menu de modos (mobile/touch)
+// ============================================================
 
-  &:hover { transform: scale(1.05); }
-  &:active { transform: scale(0.98); }
-  &.hidden { display: none; }
+.mode-menu-toggle {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  z-index: 10;
+
+  width: 52px;
+  height: 52px;
+  padding: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(38, 38, 38, 0.92);
+  border: 2px solid #ffcc00;
+  border-radius: 50%;
+  color: #ffcc00;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+
+  svg {
+    width: 24px;
+    height: 24px;
+    display: block;
+  }
+
+  &:hover  { transform: scale(1.06); background: rgba(48, 48, 48, 0.96); }
+  &:active { transform: scale(0.94); }
 
   &:focus, &:focus-visible {
-    box-shadow: 0 0 0 4px rgba(255, 204, 0, 0.35);
-    border-radius: 12px;
-    outline: none;
+    outline: 3px solid #ffcc00;
+    outline-offset: 3px;
+  }
+
+  .icon-close { display: none; }
+  &[aria-expanded="true"] {
+    .icon-menu  { display: none; }
+    .icon-close { display: block; }
+    background: rgba(48, 48, 48, 0.96);
   }
 }
 
-.clock-face {
-  position: relative;
-  width: 200px;
-  height: 200px;
-  border-radius: 50%;
-  background: linear-gradient(145deg, #2a2a2a, #1f1f1f);
-  border: 8px solid #ffcc00;
-  box-shadow: 0 0 20px rgba(255, 204, 0, 0.3),
-              inset 0 0 20px rgba(0, 0, 0, 0.5);
+.mode-menu {
+  position: absolute;
+  bottom: 78px;
+  right: 16px;
+  z-index: 11;
 
-  &::before {
-    content: '';
-    position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  min-width: 190px;
+
+  background: rgba(20, 20, 20, 0.96);
+  border: 2px solid #ffcc00;
+  border-radius: 14px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+
+  animation: mode-menu-in 0.18s ease-out;
+}
+
+@keyframes mode-menu-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0)   scale(1);    }
+}
+
+.mode-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 10px 12px;
+  min-height: 48px;
+  text-align: left;
+
+  background: rgba(38, 38, 38, 0.9);
+  border: 2px solid transparent;
+  border-radius: 10px;
+  color: #ffd600;
+
+  font-family: 'NewYear', Arial, sans-serif;
+  font-size: 18px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+
+  &:hover  { background: rgba(48, 48, 48, 0.96); border-color: rgba(255, 204, 0, 0.4); }
+  &:active { transform: scale(0.98); }
+
+  &:focus, &:focus-visible {
+    outline: 2px solid #ffcc00;
+    outline-offset: 2px;
+  }
+
+  &.is-active {
+    background: rgba(255, 204, 0, 0.14);
+    border-color: #ffcc00;
+  }
+}
+
+.mode-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+
+  svg {
     width: 100%;
     height: 100%;
-    border-radius: 50%;
-    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.1), transparent);
+    display: block;
+    overflow: visible;
   }
 }
 
-.clock-number {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  font-size: 18px;
-  font-weight: bold;
-  font-family: 'Time', Arial, sans-serif;
-  color: #ffff00;
-  text-shadow: 0 0 5px rgba(255, 255, 0, 0.8);
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  padding-top: 10px;
-  transform: rotate(var(--rotation));
-
-  span {
-    display: inline-block;
-    transform: rotate(calc(-1 * var(--rotation)));
-  }
-}
-
-.hand {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform-origin: top center;
-  background: #ffff00;
-  border-radius: 10px;
-  box-shadow: 0 0 10px rgba(255, 255, 0, 0.5);
-}
-
-.hour-hand {
-  width: 6px;
-  height: 50px;
-  margin-left: -3px;
-  background: linear-gradient(to bottom, #ffcc00, #ffff00);
-}
-
-.minute-hand {
-  width: 4px;
-  height: 70px;
-  margin-left: -2px;
-  background: linear-gradient(to bottom, #ffdd00, #ffff00);
-}
-
-.second-hand {
-  width: 2px;
-  height: 80px;
-  margin-left: -1px;
-  background: #ff5050;
-  box-shadow: 0 0 5px rgba(255, 80, 80, 0.7);
-}
-
-.center-dot {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 12px;
-  height: 12px;
-  background: #ffff00;
-  border-radius: 50%;
-  border: 2px solid #1a1a1a;
-  box-shadow: 0 0 10px rgba(255, 255, 0, 0.8);
-  z-index: 10;
-}
-
-// ============================================================
-// MODO 3: Corrida dos Anos
-// ============================================================
-
-.runner-view {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  margin: 4px 0 8px;
-
-  &.hidden { display: none; }
-}
-
-.runner-stage {
-  --approach: 0px;
-  --progress: 0%;
-  position: relative;
-  width: min(92vw, 1050px);
-  height: 260px;
-}
-
-.runner-track {
-  position: absolute;
-  left: 4%;
-  right: 4%;
-  bottom: 14px;
-  height: 6px;
-  background: rgba(255, 214, 0, 0.22);
-  border-radius: 999px;
-  overflow: hidden;
-}
-
-.runner-track-fill {
-  width: var(--progress);
-  height: 100%;
-  background: #ffd600;
-  border-radius: 999px;
-  transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.runner-group {
-  position: absolute;
-  bottom: 15px;
-  display: flex;
-  align-items: flex-end;
-  gap: 4px;
-  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), left 0.6s ease;
-
-  &.current-year {
-    left: 4%;
-  }
-
-  &.next-year {
-    right: 4%;
-    transform: translateX(calc(var(--approach) * -1));
-  }
-}
-
-.runner-next-digits {
-  display: flex;
-  align-items: flex-end;
-  gap: 4px;
-}
-
-.runner-digit {
-  position: relative;
-  width: 76px;
-  height: 122px;
-  flex: 0 0 auto;
-  transform: rotate(var(--tilt, 0deg));
-}
-
-.digit-body {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  height: 100%;
-  animation: runner-bob 0.44s infinite ease-in-out alternate;
-  animation-delay: calc(var(--i) * -0.11s);
-  will-change: transform;
-}
-
-.digit-rig { width: 100%; height: 100%; }
-
-.digit-svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.digit-eyes {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: runner-blink 4.2s infinite;
-  animation-delay: calc(var(--i) * 0.7s);
-}
-
-.digit-pupil {
-  transform: translateX(calc(var(--dir, 1) * 2.6px));
-}
-
-.digit-limb-swing { transform-box: view-box; }
-
-.runner-group.current-year .limb-arm.limb-left {
-  animation: runner-arm-left 0.44s infinite ease-in-out alternate;
-  animation-delay: calc(var(--i) * -0.11s);
-}
-.runner-group.current-year .limb-arm.limb-right {
-  animation: runner-arm-right 0.44s infinite ease-in-out alternate;
-  animation-delay: calc(var(--i) * -0.11s);
-}
-.runner-group.next-year .limb-arm.limb-left {
-  animation: runner-hold-arm-left 0.55s infinite ease-in-out alternate;
-  animation-delay: calc(var(--i) * -0.11s);
-}
-.runner-group.next-year .limb-arm.limb-right {
-  animation: runner-hold-arm-right 0.55s infinite ease-in-out alternate;
-  animation-delay: calc(var(--i) * -0.11s);
-}
-.limb-leg.limb-left {
-  animation: runner-leg-left 0.44s infinite ease-in-out alternate;
-  animation-delay: calc(var(--i) * -0.11s);
-}
-.limb-leg.limb-right {
-  animation: runner-leg-right 0.44s infinite ease-in-out alternate;
-  animation-delay: calc(var(--i) * -0.11s);
-}
-
-.digit-shadow {
-  position: absolute;
-  z-index: 0;
-  left: 12px;
-  right: 12px;
-  bottom: 1px;
-  height: 9px;
-  background: rgba(255, 214, 0, 0.18);
-  border-radius: 50%;
-  animation: runner-shadow 0.44s infinite ease-in-out alternate;
-  animation-delay: calc(var(--i) * -0.11s);
-}
-
-.runner-sign {
-  position: absolute;
-  left: 50%;
-  bottom: calc(100% + 4px);
-  transform: translateX(-50%);
-  z-index: 4;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 7px 13px;
-  min-width: 118px;
-  background: rgba(17, 17, 17, 0.94);
-  border: 2px solid #ff8a00;
-  border-radius: 10px;
-  box-shadow: 0 0 14px rgba(255, 138, 0, 0.35),
-              inset 0 0 8px rgba(255, 138, 0, 0.12);
-  color: #ffd600;
-  text-align: center;
+.mode-icon-label {
   white-space: nowrap;
-  pointer-events: none;
-  transform-origin: bottom center;
-  animation: runner-sign-sway 0.55s infinite ease-in-out alternate;
-
-  &::after {
-    content: '';
-    position: absolute;
-    bottom: -7px;
-    left: 50%;
-    transform: translateX(-50%) rotate(45deg);
-    width: 10px;
-    height: 10px;
-    background: rgba(17, 17, 17, 0.94);
-    border-right: 2px solid #ff8a00;
-    border-bottom: 2px solid #ff8a00;
-  }
-}
-
-.runner-sign-time {
-  font-family: 'Time', Arial, sans-serif;
-  font-size: 16px;
-  font-weight: 700;
-  color: #ffd600;
-  letter-spacing: 1px;
-  line-height: 1.1;
-  text-shadow: 0 0 8px rgba(255, 214, 0, 0.35);
-}
-
-.runner-stage.celebrating {
-  .runner-group.current-year {
-    left: 50%;
-    transform: translateX(-50%);
-    transition: left 0.6s ease, transform 0.6s ease;
-  }
-  .runner-group.next-year { display: none; }
-  .digit-body {
-    animation: runner-celebrate 0.72s infinite ease-in-out;
-    animation-delay: calc(var(--i) * 0.09s);
-  }
-  .limb-arm.limb-left { animation: runner-celebrate-arm-left 0.72s infinite ease-in-out; }
-  .limb-arm.limb-right { animation: runner-celebrate-arm-right 0.72s infinite ease-in-out; }
-  .limb-leg.limb-left, .limb-leg.limb-right { animation: runner-celebrate-legs 0.72s infinite ease-in-out; }
-  .digit-shadow {
-    animation: runner-celebrate-shadow 0.72s infinite ease-in-out;
-    animation-delay: calc(var(--i) * 0.09s);
-  }
-}
-
-@keyframes runner-bob { from { transform: translateY(0); } to { transform: translateY(-6px); } }
-@keyframes runner-sign-sway {
-  from { transform: translateX(-50%) rotate(-2deg); }
-  to { transform: translateX(-50%) rotate(2deg); }
-}
-@keyframes runner-shadow {
-  from { transform: scaleX(1); opacity: 0.22; }
-  to { transform: scaleX(0.78); opacity: 0.1; }
-}
-@keyframes runner-leg-left { from { transform: rotate(26deg); } to { transform: rotate(-26deg); } }
-@keyframes runner-leg-right { from { transform: rotate(-26deg); } to { transform: rotate(26deg); } }
-@keyframes runner-arm-left { from { transform: rotate(-26deg); } to { transform: rotate(28deg); } }
-@keyframes runner-arm-right { from { transform: rotate(28deg); } to { transform: rotate(-26deg); } }
-@keyframes runner-hold-arm-left { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
-@keyframes runner-hold-arm-right { from { transform: rotate(3deg); } to { transform: rotate(-3deg); } }
-@keyframes runner-blink { 0%, 91%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.12); } }
-@keyframes runner-celebrate {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  35% { transform: translateY(-24px) rotate(-4deg); }
-  70% { transform: translateY(0) rotate(4deg); }
-}
-@keyframes runner-celebrate-arm-left {
-  0%, 100% { transform: rotate(-35deg); }
-  50% { transform: rotate(-145deg); }
-}
-@keyframes runner-celebrate-arm-right {
-  0%, 100% { transform: rotate(35deg); }
-  50% { transform: rotate(145deg); }
-}
-@keyframes runner-celebrate-legs {
-  0%, 100% { transform: rotate(0deg); }
-  50% { transform: rotate(-10deg); }
-}
-@keyframes runner-celebrate-shadow {
-  0%, 100% { transform: scaleX(1); opacity: 0.2; }
-  35% { transform: scaleX(0.55); opacity: 0.08; }
 }
 
 @media (max-width: 600px) {
-  #flex-container {
-    flex-direction: column;
-    &.mode-runner .flex-item { font-size: 36px; }
-  }
-  .clock-face { width: 150px; height: 150px; }
-  .clock-number { font-size: 14px; }
-  .hour-hand { height: 40px; }
-  .minute-hand { height: 55px; }
-  .second-hand { height: 65px; }
-
-  .runner-stage { height: 200px; }
-  .runner-group { bottom: 12px; gap: 3px; }
-  .runner-next-digits { gap: 3px; }
-  .runner-digit { width: 50px; height: 80px; }
-  .digit-shadow { left: 8px; right: 8px; bottom: 1px; height: 6px; }
-  .runner-track { bottom: 10px; height: 5px; }
-  .runner-sign {
-    padding: 4px 8px;
-    min-width: 96px;
-    border-radius: 8px;
-    bottom: calc(100% + 2px);
-  }
-  .runner-sign-time { font-size: 12px; }
+  .mode-menu { min-width: 170px; }
+  .mode-menu-item { font-size: 16px; padding: 8px 10px; }
+  .mode-icon { width: 36px; height: 36px; }
 }
 
-@media (min-width: 1200px) {
-  #flex-container { padding: 20px; }
-}
-
-@media screen and (max-width: 768px) {
-  .flex-item { font-size: 60px; }
-}
+// ============================================================
+// Acessibilidade
+// ============================================================
 
 .sr-only {
   position: absolute;
@@ -609,4 +239,419 @@ html, body {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+// ============================================================
+// Media queries comuns
+// ============================================================
+
+@media (max-width: 600px) {
+  #flex-container {
+    flex-direction: column;
+  }
+}
+
+@media (min-width: 1200px) {
+  #flex-container { padding: 20px; }
+}
+
+@media screen and (max-width: 768px) {
+  .flex-item { font-size: 60px; }
+}
+
+// ============================================================
+// Último minuto — círculo duplo + registros anteriores voando
+// ============================================================
+
+.last-minute-stage {
+  --last-minute-size: 280px;
+  position: relative;
+  width: var(--last-minute-size);
+  height: var(--last-minute-size);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.last-minute-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid #ffcc00;
+  box-shadow:
+    0 0 18px rgba(255, 204, 0, 0.55),
+    inset 0 0 18px rgba(255, 204, 0, 0.16);
+  pointer-events: none;
+  z-index: 1;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 10px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 204, 0, 0.85);
+    box-shadow: inset 0 0 10px rgba(255, 204, 0, 0.15);
+  }
+
+  &.is-tick {
+    animation: last-minute-ring-tick 0.42s ease-out;
+  }
+}
+
+@keyframes last-minute-ring-tick {
+  0%   { transform: scale(0.96); filter: brightness(1.25); }
+  55%  { transform: scale(1.035); filter: brightness(1.1); }
+  100% { transform: scale(1); filter: brightness(1); }
+}
+
+.last-minute-flyers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 2;
+}
+
+.last-minute-value {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  user-select: none;
+
+  &.is-tick {
+    animation: last-minute-value-tick 0.35s ease-out;
+  }
+}
+
+@keyframes last-minute-value-tick {
+  0%   { transform: scale(1.08); opacity: 0.85; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.last-minute-value.digital-value {
+  font-family: 'Time', Arial, sans-serif;
+  font-size: clamp(34px, 7.5vw, 58px);
+  line-height: 1;
+  color: #ffff00;
+  letter-spacing: 1px;
+  text-shadow: 0 0 14px rgba(255, 255, 0, 0.55);
+  white-space: nowrap;
+}
+
+.last-minute-value.runner-value {
+  .runner-group.last-minute-runner-group {
+    position: static;
+    left: auto;
+    bottom: auto;
+    transform: none;
+    transition: none;
+    gap: 4px;
+    align-items: flex-end;
+  }
+}
+
+.last-minute-flyer {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: last-minute-fly 1.5s cubic-bezier(0.16, 0.84, 0.3, 1) forwards;
+}
+
+@keyframes last-minute-fly {
+  0% {
+    transform: translate(-50%, -50%) translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  18% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(-50%, -50%) translate(var(--fly-x, 160px), var(--fly-y, -160px)) scale(0.82);
+    opacity: 0;
+  }
+}
+
+.last-minute-flyer.digital-flyer {
+  font-family: 'Time', Arial, sans-serif;
+  font-size: clamp(34px, 7.5vw, 58px);
+  line-height: 1;
+  color: #ffff00;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  text-shadow: 0 0 14px rgba(255, 255, 0, 0.55);
+}
+
+.last-minute-flyer.runner-flyer {
+  .runner-group.last-minute-runner-group {
+    position: static;
+    left: auto;
+    bottom: auto;
+    transform: none;
+    transition: none;
+    gap: 4px;
+    align-items: flex-end;
+  }
+}
+
+// ------------------------------------------------------------
+// Flyer do modo analógico: mini-relógio + número
+// ------------------------------------------------------------
+
+.last-minute-flyer.analog-flyer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.mini-clock {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: rgba(26, 26, 26, 0.94);
+  border: 2px solid #ffcc00;
+  box-shadow: 0 0 14px rgba(255, 204, 0, 0.45);
+
+  // Cruz de marcações (12-6 e 9-3)
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    background: rgba(255, 204, 0, 0.55);
+    border-radius: 2px;
+  }
+
+  &::before {
+    top: 5px;
+    bottom: 5px;
+    left: 50%;
+    width: 1px;
+    transform: translateX(-50%);
+  }
+
+  &::after {
+    left: 5px;
+    right: 5px;
+    top: 50%;
+    height: 1px;
+    transform: translateY(-50%);
+  }
+}
+
+.mini-clock-hand {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2px;
+  height: 28px;
+  margin-left: -1px;
+  background: #ff5050;
+  border-radius: 10px;
+  box-shadow: 0 0 5px rgba(255, 80, 80, 0.75);
+  transform-origin: top center;
+  z-index: 2;
+}
+
+.mini-clock-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  transform: translate(-50%, -50%);
+  background: #ffcc00;
+  border-radius: 50%;
+  z-index: 3;
+}
+
+.mini-clock-number {
+  font-family: 'Time', monospace;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffff00;
+  text-shadow: 0 0 6px rgba(255, 255, 0, 0.6);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+// ------------------------------------------------------------
+// Analógico: relógio ao vivo durante o último minuto
+// ------------------------------------------------------------
+
+.analog-clock.is-last-minute {
+  position: relative;
+  cursor: default;
+
+  &:hover,
+  &:active {
+    transform: none;
+  }
+
+  .hour-hand,
+  .minute-hand {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .center-dot {
+    opacity: 0;
+  }
+
+  .clock-number {
+    opacity: 0.35;
+  }
+
+  .second-hand {
+    width: 3px;
+    height: 90px;
+    margin-left: -1.5px;
+    transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: second-hand-pulse 1s ease-in-out infinite;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 5px;
+      height: 22px;
+      background: #ff5050;
+      border-radius: 10px;
+      box-shadow: 0 0 5px rgba(255, 80, 80, 0.7);
+    }
+  }
+
+  .last-minute-countdown {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+    font-family: 'Time', monospace;
+    font-size: 48px;
+    font-weight: 700;
+    color: #ffff00;
+    text-shadow: 0 0 14px rgba(255, 255, 0, 0.6);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+    white-space: nowrap;
+
+    &.is-tick {
+      animation: last-minute-countdown-tick 0.35s ease-out;
+    }
+  }
+
+  .last-minute-stage.stage-analog {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 260px;
+    height: 260px;
+    --last-minute-size: 260px;
+    pointer-events: none;
+  }
+}
+
+@keyframes second-hand-pulse {
+  0%, 100% { box-shadow: 0 0 5px rgba(255, 80, 80, 0.7); }
+  50%      { box-shadow: 0 0 16px rgba(255, 80, 80, 1); }
+}
+
+@keyframes last-minute-countdown-tick {
+  0%   { transform: translate(-50%, -50%) scale(1.15); opacity: 0.85; }
+  100% { transform: translate(-50%, -50%) scale(1);    opacity: 1; }
+}
+
+// Modo digital: #Time vira apenas o palco do círculo
+#Time.is-last-minute {
+  background: transparent;
+  padding: 0;
+  cursor: default;
+  font-size: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover,
+  &:active {
+    transform: none;
+  }
+
+  .last-minute-stage {
+    font-size: initial;
+  }
+}
+
+// Modo runner: esconde a pista normal e mostra o círculo com segundos
+.runner-view.is-last-minute {
+  .runner-stage {
+    display: none;
+  }
+
+  .last-minute-stage {
+    margin: 0 auto;
+  }
+}
+
+// Ajustes mobile do último minuto
+@media (max-width: 600px) {
+  .last-minute-stage {
+    --last-minute-size: 230px;
+    width: 230px;
+    height: 230px;
+  }
+
+  .last-minute-value.digital-value,
+  .last-minute-flyer.digital-flyer {
+    font-size: clamp(28px, 9vw, 44px);
+  }
+
+  .last-minute-value.runner-value,
+  .last-minute-flyer.runner-flyer {
+    .runner-group.last-minute-runner-group {
+      gap: 3px;
+    }
+  }
+
+  .analog-clock.is-last-minute {
+    .last-minute-countdown {
+      font-size: 38px;
+    }
+
+    .second-hand {
+      height: 75px;
+      width: 2.5px;
+      margin-left: -1.25px;
+    }
+
+    .last-minute-stage.stage-analog {
+      width: 215px;
+      height: 215px;
+      --last-minute-size: 215px;
+    }
+  }
+
+  .mini-clock {
+    width: 60px;
+    height: 60px;
+  }
+
+  .mini-clock-hand {
+    height: 22px;
+  }
+
+  .mini-clock-number {
+    font-size: 13px;
+  }
 }
