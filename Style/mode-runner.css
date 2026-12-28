@@ -1,0 +1,393 @@
+#flex-container.mode-runner {
+  background-color: #111;
+}
+#flex-container.mode-runner .flex-item {
+  color: #ffd600;
+  font-size: 54px;
+  margin: 4px 0;
+}
+#flex-container.mode-runner #YearNew {
+  color: #ffd600;
+}
+
+.runner-view {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin: 4px 0 8px;
+}
+
+.runner-stage {
+  --approach: 0px;
+  --progress: 0%;
+  position: relative;
+  width: min(92vw, 1050px);
+  height: 260px;
+}
+
+.runner-track {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: 14px;
+  height: 6px;
+  background: rgba(255, 214, 0, 0.22);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.runner-track-fill {
+  width: var(--progress);
+  height: 100%;
+  background: #ffd600;
+  border-radius: 999px;
+  transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.runner-group {
+  position: absolute;
+  bottom: 15px;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), left 0.6s ease;
+}
+.runner-group.current-year {
+  left: 4%;
+}
+.runner-group.next-year {
+  right: 4%;
+  transform: translateX(calc(var(--approach) * -1));
+}
+
+.runner-next-digits {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.runner-digit {
+  position: relative;
+  width: 76px;
+  height: 122px;
+  flex: 0 0 auto;
+  transform: rotate(var(--tilt, 0deg));
+}
+
+.digit-body {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  animation: runner-bob 0.44s infinite ease-in-out alternate;
+  animation-delay: calc(var(--i) * -0.11s);
+  will-change: transform;
+}
+
+.digit-rig {
+  width: 100%;
+  height: 100%;
+}
+
+.digit-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.digit-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: runner-blink 4.2s infinite;
+  animation-delay: calc(var(--i) * 0.7s);
+}
+
+.digit-pupil {
+  transform: translateX(calc(var(--dir, 1) * 2.6px));
+}
+
+.digit-limb-swing {
+  transform-box: view-box;
+}
+
+.runner-group.current-year .limb-arm.limb-left {
+  animation: runner-arm-left 0.44s infinite ease-in-out alternate;
+  animation-delay: calc(var(--i) * -0.11s);
+}
+
+.runner-group.current-year .limb-arm.limb-right {
+  animation: runner-arm-right 0.44s infinite ease-in-out alternate;
+  animation-delay: calc(var(--i) * -0.11s);
+}
+
+.runner-group.next-year .limb-arm.limb-left {
+  animation: runner-hold-arm-left 0.55s infinite ease-in-out alternate;
+  animation-delay: calc(var(--i) * -0.11s);
+}
+
+.runner-group.next-year .limb-arm.limb-right {
+  animation: runner-hold-arm-right 0.55s infinite ease-in-out alternate;
+  animation-delay: calc(var(--i) * -0.11s);
+}
+
+.limb-leg.limb-left {
+  animation: runner-leg-left 0.44s infinite ease-in-out alternate;
+  animation-delay: calc(var(--i) * -0.11s);
+}
+
+.limb-leg.limb-right {
+  animation: runner-leg-right 0.44s infinite ease-in-out alternate;
+  animation-delay: calc(var(--i) * -0.11s);
+}
+
+.digit-shadow {
+  position: absolute;
+  z-index: 0;
+  left: 12px;
+  right: 12px;
+  bottom: 1px;
+  height: 9px;
+  background: rgba(255, 214, 0, 0.18);
+  border-radius: 50%;
+  animation: runner-shadow 0.44s infinite ease-in-out alternate;
+  animation-delay: calc(var(--i) * -0.11s);
+}
+
+.runner-sign {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 4px);
+  transform: translateX(-50%);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 13px;
+  min-width: 118px;
+  background: rgba(17, 17, 17, 0.94);
+  border: 2px solid #ff8a00;
+  border-radius: 10px;
+  box-shadow: 0 0 14px rgba(255, 138, 0, 0.35), inset 0 0 8px rgba(255, 138, 0, 0.12);
+  color: #ffd600;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+  transform-origin: bottom center;
+  animation: runner-sign-sway 0.55s infinite ease-in-out alternate;
+}
+.runner-sign::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 10px;
+  height: 10px;
+  background: rgba(17, 17, 17, 0.94);
+  border-right: 2px solid #ff8a00;
+  border-bottom: 2px solid #ff8a00;
+}
+
+.runner-sign-time {
+  font-family: "Time", Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffd600;
+  letter-spacing: 1px;
+  line-height: 1.1;
+  text-shadow: 0 0 8px rgba(255, 214, 0, 0.35);
+}
+
+.runner-stage.celebrating .runner-group.current-year {
+  left: 50%;
+  transform: translateX(-50%);
+  transition: left 0.6s ease, transform 0.6s ease;
+}
+.runner-stage.celebrating .runner-group.next-year {
+  display: none;
+}
+.runner-stage.celebrating .digit-body {
+  animation: runner-celebrate 0.72s infinite ease-in-out;
+  animation-delay: calc(var(--i) * 0.09s);
+}
+.runner-stage.celebrating .limb-arm.limb-left {
+  animation: runner-celebrate-arm-left 0.72s infinite ease-in-out;
+}
+.runner-stage.celebrating .limb-arm.limb-right {
+  animation: runner-celebrate-arm-right 0.72s infinite ease-in-out;
+}
+.runner-stage.celebrating .limb-leg.limb-left, .runner-stage.celebrating .limb-leg.limb-right {
+  animation: runner-celebrate-legs 0.72s infinite ease-in-out;
+}
+.runner-stage.celebrating .digit-shadow {
+  animation: runner-celebrate-shadow 0.72s infinite ease-in-out;
+  animation-delay: calc(var(--i) * 0.09s);
+}
+
+@keyframes runner-bob {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-6px);
+  }
+}
+@keyframes runner-sign-sway {
+  from {
+    transform: translateX(-50%) rotate(-2deg);
+  }
+  to {
+    transform: translateX(-50%) rotate(2deg);
+  }
+}
+@keyframes runner-shadow {
+  from {
+    transform: scaleX(1);
+    opacity: 0.22;
+  }
+  to {
+    transform: scaleX(0.78);
+    opacity: 0.1;
+  }
+}
+@keyframes runner-leg-left {
+  from {
+    transform: rotate(26deg);
+  }
+  to {
+    transform: rotate(-26deg);
+  }
+}
+@keyframes runner-leg-right {
+  from {
+    transform: rotate(-26deg);
+  }
+  to {
+    transform: rotate(26deg);
+  }
+}
+@keyframes runner-arm-left {
+  from {
+    transform: rotate(-26deg);
+  }
+  to {
+    transform: rotate(28deg);
+  }
+}
+@keyframes runner-arm-right {
+  from {
+    transform: rotate(28deg);
+  }
+  to {
+    transform: rotate(-26deg);
+  }
+}
+@keyframes runner-hold-arm-left {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: rotate(3deg);
+  }
+}
+@keyframes runner-hold-arm-right {
+  from {
+    transform: rotate(3deg);
+  }
+  to {
+    transform: rotate(-3deg);
+  }
+}
+@keyframes runner-blink {
+  0%, 91%, 100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.12);
+  }
+}
+@keyframes runner-celebrate {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  35% {
+    transform: translateY(-24px) rotate(-4deg);
+  }
+  70% {
+    transform: translateY(0) rotate(4deg);
+  }
+}
+@keyframes runner-celebrate-arm-left {
+  0%, 100% {
+    transform: rotate(-35deg);
+  }
+  50% {
+    transform: rotate(-145deg);
+  }
+}
+@keyframes runner-celebrate-arm-right {
+  0%, 100% {
+    transform: rotate(35deg);
+  }
+  50% {
+    transform: rotate(145deg);
+  }
+}
+@keyframes runner-celebrate-legs {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-10deg);
+  }
+}
+@keyframes runner-celebrate-shadow {
+  0%, 100% {
+    transform: scaleX(1);
+    opacity: 0.2;
+  }
+  35% {
+    transform: scaleX(0.55);
+    opacity: 0.08;
+  }
+}
+@media (max-width: 600px) {
+  #flex-container.mode-runner .flex-item {
+    font-size: 36px;
+  }
+  .runner-stage {
+    height: 200px;
+  }
+  .runner-group {
+    bottom: 12px;
+    gap: 3px;
+  }
+  .runner-next-digits {
+    gap: 3px;
+  }
+  .runner-digit {
+    width: 50px;
+    height: 80px;
+  }
+  .digit-shadow {
+    left: 8px;
+    right: 8px;
+    bottom: 1px;
+    height: 6px;
+  }
+  .runner-track {
+    bottom: 10px;
+    height: 5px;
+  }
+  .runner-sign {
+    padding: 4px 8px;
+    min-width: 96px;
+    border-radius: 8px;
+    bottom: calc(100% + 2px);
+  }
+  .runner-sign-time {
+    font-size: 12px;
+  }
+}/*# sourceMappingURL=mode-runner.css.map */
