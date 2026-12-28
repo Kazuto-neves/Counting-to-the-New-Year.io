@@ -3,8 +3,8 @@
 // ============================================================
 // Depende de: Script.js (registerModeUpdater, registerViewElement, setView, currentView)
 // No último minuto: só o ponteiro de segundos fica visível, gira
-// conforme os segundos restantes, e um número grande no centro
-// mostra a contagem regressiva.
+// acompanhando exatamente os segundos restantes e chega às 12h
+// quando a contagem zera.
 // ============================================================
 
 (function () {
@@ -27,6 +27,12 @@
     if (typeof window.registerViewElement === 'function') {
         window.registerViewElement('analog', analogClockEl);
     }
+
+    // Os ponteiros apontam para baixo em 0deg (top:50% + origin top center).
+    // +180deg faz o 0 apontar para cima (12h).
+    const HAND_BASE_DEG = 180;
+
+    let wasInLastMinute = false;
 
     function buildClockFace() {
         const face = document.createElement('div');
@@ -62,11 +68,23 @@
         }) || null;
     }
 
+    // Ângulo do ponteiro de segundos no último minuto.
+    // O ponteiro acompanha EXATAMENTE os segundos restantes:
+    //   rem = 59 → 59ª marca (6° CCW de 12h)
+    //   rem = 30 → 6h
+    //   rem =  1 → 1ª marca (6° CW de 12h)
+    //   rem =  0 → 12h  (a contagem zera, ponteiro exatamente em cima do 12)
+    function getLastMinuteSecondDegrees(remaining) {
+        const rem = Number.isFinite(remaining) ? remaining : 0;
+        return (rem / 60) * 360 + HAND_BASE_DEG;
+    }
+
     function updateAnalogClock(state) {
         if (!analogClockEl) return;
 
         if (state.isNewYear || state.mode === 'celebrate') {
             analogClockEl.innerHTML = '';
+            wasInLastMinute = false;
             return;
         }
 
@@ -96,26 +114,40 @@
             countdown.classList.remove('is-tick');
             void countdown.offsetWidth;
             countdown.classList.add('is-tick');
-        } else {
-            if (countdown) countdown.remove();
+        } else if (countdown) {
+            countdown.remove();
         }
 
-        // ---- Ponteiro de segundos ----
+        // ---- Ponteiro de segundos no último minuto ----
         if (inLastMinute) {
             const remaining = parseInt(state.secondsText, 10) || 0;
-            const secondDegrees = (remaining / 60) * 360 + 100;
+            const secondDegrees = getLastMinuteSecondDegrees(remaining);
+
+            // No primeiro frame do último minuto, desliga a transição
+            // para o ponteiro não girar a partir da posição anterior.
+            if (!wasInLastMinute) {
+                secondHand.style.transition = 'none';
+            }
             secondHand.style.transform = 'rotate(' + secondDegrees + 'deg)';
+            if (!wasInLastMinute) {
+                void secondHand.offsetWidth;
+                secondHand.style.transition = '';
+            }
+
+            wasInLastMinute = true;
             return;
         }
+
+        wasInLastMinute = false;
 
         // ---- Modo normal ----
         const hours = parseInt(state.hoursText, 10) || 0;
         const minutes = parseInt(state.minutesText, 10) || 0;
         const seconds = parseInt(state.secondsText, 10) || 0;
 
-        const secondDegrees = (seconds / 60) * 360 + 100;
-        const minuteDegrees = (minutes / 60) * 360 + (seconds / 60) * 6 + 100;
-        const hourDegrees = (hours / 12) * 360 + (minutes / 60) * 30 + 100;
+        const secondDegrees = (seconds / 60) * 360 + HAND_BASE_DEG;
+        const minuteDegrees = (minutes / 60) * 360 + (seconds / 60) * 6 + HAND_BASE_DEG;
+        const hourDegrees = (hours / 12) * 360 + (minutes / 60) * 30 + HAND_BASE_DEG;
 
         secondHand.style.transform = 'rotate(' + secondDegrees + 'deg)';
         minuteHand.style.transform = 'rotate(' + minuteDegrees + 'deg)';

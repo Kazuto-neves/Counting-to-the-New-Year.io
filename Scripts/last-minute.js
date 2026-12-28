@@ -4,7 +4,7 @@
 // - Círculo duplo ao redor do display em todos os modos.
 // - Digital/Runner: mostra os SEGUNDOS RESTANTES (59, 58, 57...).
 // - Analógico: só o ponteiro de segundos fica visível, girando
-//   conforme os segundos restantes; o número fica no centro.
+//   acompanhando os segundos restantes e chegando às 12h ao zerar.
 // - A cada segundo, o registro anterior é jogado para uma direção
 //   ALEATÓRIA (ângulo + distância) e desaparece devagar.
 // ============================================================
@@ -47,7 +47,6 @@
         return null;
     }
 
-    // Direção aleatória (qualquer ângulo/distância)
     function getRandomDirection() {
         const isSmall = window.innerWidth < 600;
         const minDist = isSmall ? 120 : 160;
@@ -74,8 +73,11 @@
         valueElRef = null;
     }
 
+    // Mesmo cálculo do mode-analog.js: 0deg = baixo, +180deg = cima (12h).
+    // rem = 0 → 12h; rem = 59 → 59ª marca; rem = 1 → 1ª marca.
     function getAnalogSecondDegrees(remaining) {
-        return (remaining / 60) * 360 + 100;
+        const rem = Number.isFinite(remaining) ? remaining : 0;
+        return (rem / 60) * 360 + 180;
     }
 
     function appendRunnerDigits(container, secText) {
@@ -88,7 +90,6 @@
         }
     }
 
-    // Flyer do modo analógico: mini-relógio com ponteiro + número
     function createAnalogClockFlyer(prevRemaining, prevRemainingText) {
         const flyer = document.createElement('div');
         flyer.className = 'last-minute-flyer analog-flyer';
@@ -214,7 +215,6 @@
             stage.appendChild(valueEl);
             setRunnerAria(remainingText);
         }
-        // analog: número fica no próprio relógio (mode-analog.js)
 
         host.appendChild(stage);
 
